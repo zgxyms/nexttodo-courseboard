@@ -1,0 +1,45 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: courseboard-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run automated tests
+        run: node --test tests/*.test.cjs
+      - name: Build plugin.zip
+        run: python build.py
+      - name: Check NextTodo package structure
+        run: npx --yes --package=@nexttodo/plugin@1.5.0 nexttodo-plugin check dist/plugin.zip
+      - name: Create versioned release if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(python -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; not changing it."
+          else
+            gh release create "$tag" dist/plugin.zip --target "$GITHUB_SHA" --title "CourseBoard $tag — trial" --notes-file RELEASE_NOTES.md --latest
+          fi

@@ -1,0 +1,14 @@
+{
+  "name": {"zh":"课程表","en":"CourseBoard"},
+  "description": {"zh":"按学期管理课表、单双周、调停课、作业考试与原生日历提醒","en":"Semester schedules, odd/even weeks, rescheduling, coursework and native calendar reminders"},
+  "author": {"name":"zgxyms","url":"https://github.com/zgxyms"},
+  "homepage":"https://github.com/zgxyms/nexttodo-courseboard",
+  "license":"MIT",
+  "version":"1.0.0",
+  "api":"1.4",
+  "categories":["view","reminder","tool"],
+  "icon":"icon.svg",
+  "screens":["phone","computer"],
+  "pages":[{"id":"timetable","title":{"zh":"课程表","en":"Timetable"},"icon":"icon.svg","file":"index.html"}],
+  "dialogs":[{"id":"edit","file":"edit.html"}]
+}
