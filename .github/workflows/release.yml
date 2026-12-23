@@ -31,7 +31,7 @@ jobs:
       - name: Build plugin.zip
         run: python build.py
       - name: Check NextTodo package structure
-        run: npx --yes --package=@nexttodo/plugin@1.5.0 nexttodo-plugin check dist/plugin.zip
+        run: npx --yes --package=@nexttodo/plugin@1.5.0 nexttodo-plugin check dist/plugin.zip --strict
       - name: Create versioned release if absent
         env:
           GH_TOKEN: ${{ github.token }}

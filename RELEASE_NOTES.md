@@ -1,3 +1,10 @@
+## CourseBoard 1.0.1 — 社区收录准备 / Community listing preparation
+
+- 加入 Android 及 Windows 的真实界面截图。
+- 修正导致官方检查器误报固定颜色的样式函数名称，继续使用 NextTodo 主题变量。
+- 功能与数据格式保持不变；本次尚未调整窄屏课表布局。
+- Added actual Android and Windows screenshots and removed two false-positive color-check warnings. Course data and functionality are unchanged.
+
 ## CourseBoard 1.0.0 — 首次试用版 / Initial trial
 
 - 多学期、单双周和自选教学周；电脑周课表、手机单日课表。

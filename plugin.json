@@ -4,11 +4,12 @@
   "author": {"name":"zgxyms","url":"https://github.com/zgxyms"},
   "homepage":"https://github.com/zgxyms/nexttodo-courseboard",
   "license":"MIT",
-  "version":"1.0.0",
+  "version":"1.0.1",
   "api":"1.4",
   "categories":["view","reminder","tool"],
   "icon":"icon.svg",
   "screens":["phone","computer"],
+  "screenshots":["screenshots/mobile-timetable.webp","screenshots/mobile-add-course.webp","screenshots/desktop-timetable.webp"],
   "pages":[{"id":"timetable","title":{"zh":"课程表","en":"Timetable"},"icon":"icon.svg","file":"index.html"}],
   "dialogs":[{"id":"edit","file":"edit.html"}]
 }
